@@ -1,7 +1,8 @@
 {
-  "name": "vscode-editor",
+  "name": "vscode-editor-app",
   "version": "1.0.0",
   "description": "A VS Code-like desktop code editor",
+  "author": "Your Name <your.email@example.com>",
   "main": "dist-electron/main.js",
   "scripts": {
     "dev:electron": "tsc -p tsconfig.electron.json --watch",
@@ -37,7 +38,8 @@
   },
   "build": {
     "appId": "com.vscode-editor.app",
-    "productName": "VSCodeEditor",
+    "productName": "vscode-editor-app",
+    "executableName": "vscode-editor-app",
     "directories": {
       "output": "release"
     },
@@ -50,7 +52,8 @@
         "AppImage",
         "deb"
       ],
-      "category": "Development"
+      "category": "Development",
+      "executableName": "vscode-editor-app"
     },
     "win": {
       "target": [
