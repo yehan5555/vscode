@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code Editor</title>
+    <style>
+      :root {
+        --bg-editor: #1e1e1e;
+        --bg-sidebar: #252526;
+        --bg-tab-active: #1e1e1e;
+        --bg-tab-inactive: #252526;
+        --bg-titlebar: #3c3c3c;
+        --bg-statusbar: #007acc;
+        --border-color: #3c3c3c;
+        --text-primary: #cccccc;
+        --text-active: #ffffff;
+        --text-inactive: #969696;
+        --text-muted: #858585;
+        --accent: #007acc;
+        --accent-hover: #1a8ad4;
+        --hover-bg: #2a2d2e;
+        --selection-bg: #094771;
+        --line-highlight: #2a2d2e;
+        --scrollbar-bg: #1e1e1e;
+        --scrollbar-thumb: #424242;
+        --separator: #3c3c3c;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body, #root {
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+      }
+      body {
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background: #1e1e1e;
+        color: var(--text-primary);
+      }
+      #root {
+        background: #1e1e1e;
+      }
+      /* Eliminate all unexpected white edges */
+      .monaco-editor, .monaco-editor-background {
+        background-color: #1e1e1e !important;
+      }
+      /* Remove residual white borders/outlines/shadows */
+      * {
+        border-color: var(--separator);
+      }
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track { background: var(--scrollbar-bg); }
+      ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 0; }
+      ::-webkit-scrollbar-thumb:hover { background: #555; }
+      ::-webkit-scrollbar-corner { background: var(--scrollbar-bg); }
+
+      /* File tree node styles */
+      .tree-row {
+        display: flex;
+        align-items: center;
+        height: 22px;
+        cursor: pointer;
+        color: var(--text-primary);
+        font-size: 13px;
+        white-space: nowrap;
+        user-select: none;
+        position: relative;
+        border-left: 2px solid transparent;
+        transition: background 0.05s;
+      }
+      .tree-row:hover {
+        background: var(--hover-bg);
+      }
+      .tree-row.selected {
+        background: var(--selection-bg);
+        color: var(--text-active);
+        border-left-color: var(--accent);
+      }
+      .tree-row .close-hover {
+        opacity: 0;
+        transition: opacity 0.1s;
+      }
+      .tree-row:hover .close-hover {
+        opacity: 1;
+      }
+
+      /* Tab bar styles */
+      .tab-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 12px;
+        height: 35px;
+        background: var(--bg-tab-inactive);
+        color: var(--text-inactive);
+        font-size: 13px;
+        cursor: pointer;
+        border-right: 1px solid var(--separator);
+        white-space: nowrap;
+        user-select: none;
+        min-width: 0;
+        position: relative;
+      }
+      .tab-item:hover {
+        background: #2a2a2a;
+      }
+      .tab-item.active {
+        background: var(--bg-tab-active);
+        color: var(--text-active);
+      }
+      .tab-item.active::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--accent);
+      }
+      .tab-item .tab-close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+        font-size: 14px;
+        line-height: 1;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.1s;
+      }
+      .tab-item:hover .tab-close,
+      .tab-item.active .tab-close {
+        opacity: 1;
+      }
+      .tab-item .tab-close:hover {
+        background: rgba(255,255,255,0.1);
+      }
+
+      /* Status bar item hover */
+      .status-item {
+        cursor: default;
+        padding: 0 6px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+      .status-item:hover {
+        background: rgba(255,255,255,0.12);
+      }
+
+      /* Menu bar */
+      .menu-label {
+        padding: 4px 10px;
+        color: var(--text-primary);
+        font-size: 13px;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+      .menu-label:hover,
+      .menu-label.active {
+        background: #505050;
+      }
+      .menu-dropdown-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 24px;
+        color: var(--text-primary);
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .menu-dropdown-item:hover {
+        background: var(--selection-bg);
+      }
+
+      /* Terminal xterm overrides */
+      .xterm {
+        padding: 4px 8px;
+      }
+      .xterm-viewport::-webkit-scrollbar {
+        width: 10px;
+      }
+      .xterm-viewport::-webkit-scrollbar-track {
+        background: #1e1e1e;
+      }
+      .xterm-viewport::-webkit-scrollbar-thumb {
+        background: #424242;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

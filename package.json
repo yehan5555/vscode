@@ -1,0 +1,66 @@
+{
+  "name": "vscode-editor",
+  "version": "1.0.0",
+  "description": "A VS Code-like desktop code editor",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev:electron": "tsc -p tsconfig.electron.json --watch",
+    "dev:vite": "vite",
+    "dev": "concurrently -k -n electron,vite \"npm run dev:electron\" \"npm run dev:vite\" \"wait-on http://localhost:5173 && sleep 1 && electron .\"",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:electron && npm run build:renderer",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "monaco-editor": "^0.52.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.5.2",
+    "concurrently": "^9.1.2",
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12",
+    "electron-rebuild": "^3.2.9",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.4",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.vscode-editor.app",
+    "productName": "VSCodeEditor",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    }
+  }
+}
