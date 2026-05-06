@@ -8,7 +8,6 @@ yarn-debug.log
 dist/
 dist-electron/
 release/
-build/
 
 # Testing
 coverage/

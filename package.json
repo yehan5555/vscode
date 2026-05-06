@@ -38,6 +38,7 @@
   },
   "build": {
     "appId": "com.vscode-editor.app",
+    "icon": "build/icon.png",
     "productName": "vscode-editor-app",
     "executableName": "vscode-editor-app",
     "directories": {
@@ -45,7 +46,8 @@
     },
     "files": [
       "dist/**/*",
-      "dist-electron/**/*"
+      "dist-electron/**/*",
+      "build/icon.png"
     ],
     "linux": {
       "target": [

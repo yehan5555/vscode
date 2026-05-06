@@ -18,6 +18,7 @@ function createWindow() {
       nodeIntegration: false,
     },
     title: 'Code Editor',
+    icon: path.join(__dirname, '../build/icon.png'),
   })
 
   if (process.env.NODE_ENV === 'development' || !app.isPackaged) {
